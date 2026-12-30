@@ -167,3 +167,40 @@ function listen(){
 </script>
 </body>
 </html>
+
+function speakUrdu(text) {
+    const speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "ur-PK";
+    speech.rate = 0.9;
+    speech.pitch = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const urduVoice = voices.find(voice =>
+        voice.lang.toLowerCase().startsWith("ur")
+    );
+
+    if (urduVoice) {
+        speech.voice = urduVoice;
+    }
+
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(speech);
+}
+
+async function controlLaptop(command) {
+    const response = await fetch(
+        "http://127.0.0.1:5000/control",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({command: command})
+        }
+    );
+
+    const result = await response.json();
+    speakUrdu(result.message);
+}
