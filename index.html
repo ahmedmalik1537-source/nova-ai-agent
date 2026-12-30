@@ -84,3 +84,86 @@ function speak() {
 </script>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA AI Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050914;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:25px;color:#00d9ff;
+ font-size:30px;letter-spacing:5px;font-weight:bold}
+.orb{
+ width:170px;height:170px;margin:35px auto;
+ border-radius:50%;
+ background:radial-gradient(circle,#00eaff,#0750a0,#020817);
+ box-shadow:0 0 45px #00d9ff;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{to{transform:scale(1.08)}}
+h2{color:#00d9ff}
+p{color:#aabbd0}
+button{
+ background:#00c9ee;color:#00111c;
+ border:0;border-radius:25px;
+ padding:14px 22px;margin:8px;
+ cursor:pointer;font-size:16px;
+}
+input{
+ width:75%;max-width:400px;padding:14px;
+ border-radius:20px;border:1px solid #00d9ff;
+ background:#101b2d;color:white;
+}
+#reply{margin:25px;color:#00eaff}
+</style>
+</head>
+<body>
+<header>NOVA AI</header>
+<div class="orb"></div>
+<h2>HELLO, I AM NOVA</h2>
+<p>Your Personal Voice Assistant</p>
+
+<button onclick="listen()">🎤 Speak to NOVA</button>
+<button onclick="speak()">🔊 Voice Reply</button>
+<br><br>
+<input id="message" placeholder="اپنا سوال لکھیں...">
+<button onclick="send()">SEND</button>
+<div id="reply">NOVA آپ کے حکم کا منتظر ہے!</div>
+
+<script>
+function send(){
+ const msg=document.getElementById("message").value;
+ if(!msg.trim())return;
+ document.getElementById("reply").innerText="آپ نے کہا: "+msg;
+}
+function speak(){
+ const text=document.getElementById("reply").innerText;
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang="ur-PK";
+ speechSynthesis.speak(speech);
+}
+function listen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+  document.getElementById("reply").innerText=
+  "آپ کے براؤزر میں Voice Recognition دستیاب نہیں۔";
+  return;
+ }
+ const recognition=new SR();
+ recognition.lang="ur-PK";
+ recognition.onresult=function(e){
+  document.getElementById("message").value=
+  e.results[0][0].transcript;
+  send();
+ };
+ recognition.start();
+}
+</script>
+</body>
+</html>
